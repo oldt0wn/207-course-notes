@@ -27,6 +27,55 @@ abstract class Item {
   + getCatalogueNumber() : String
 }
 
+interface Borrowable {
+  + getLoanPeriod() : int
+}
+
+class Book {
+  - loanPeriod : int
+  + getLoanPeriod() : int
+}
+
+class DVD {
+  - loanPeriod : int
+  + getLoanPeriod() : int
+}
+
+class ReferenceItem {
+}
+
+abstract class User {
+  - name : String
+  - id : String
+  + getName() : String
+  + getId() : String
+}
+
+class Member {
+}
+
+class Librarian {
+}
+
+class Hold {
+  - member : Member
+  - item : Item
+}
+
+Item <|-- Book
+Item <|-- DVD
+Item <|-- ReferenceItem
+
+Borrowable <|.. Book
+Borrowable <|.. DVD
+
+User <|-- Member
+User <|-- Librarian
+
+Member -- Hold
+Item -- Hold
+
+
 ' TODO: add boxes for Book and DVD. What differs between them — a whole class,
 '       or just the value of a loan-period field?
 
