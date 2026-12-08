@@ -1,28 +1,44 @@
+/**
+ * class rec.
+ */
 public class Rectangle {
 
-    private double width;
-    private double height;
+  private double width;
+  private double height;
 
-    public Rectangle(double w, double h) {
-        this.width = w;
-        this.height = h;
-    }
+  /**
+   * build the rec.
+   */
+  public Rectangle(double w, double h) {
+    this.width = w;
+    this.height = h;
+  }
 
-    public double area() {
-        return width * height;
-    }
+  /**
+   * Calculate and return the area of the rectangle.
+   *
+   * @return the area.
+   */
+  public double area() {
+    return width * height;
+  }
 
-    /**
-     * scales the rectangle
-     *
-     * @param factor
-     */
-    public void scale(double factor) {
-        width = width * factor;
-        height = height * factor;
-    }
+  /**
+   * Scale the rectangle by the given factor.
+   *
+   * @param factor the scaling multiplier.
+   */
+  public void scale(double factor) {
+    width = width * factor;
+    height = height * factor;
+  }
 
-    public boolean isLargerThan(Rectangle other) {
-        return area() > other.area();
-    }
+  /**
+   * Check if this rectangle is larger than another rectangle.
+   *
+   * @return true if this rectangle has a larger area, false otherwise.
+   */
+  public boolean isLargerThan(Rectangle other) {
+    return area() > other.area();
+  }
 }
